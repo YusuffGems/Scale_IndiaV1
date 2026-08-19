@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink-900 antialiased dark:bg-[#0a1120] dark:text-ink-100;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-brand-blue;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-ink-100 dark:bg-ink-700;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .stat-tile {
+    @apply relative overflow-hidden rounded-2xl border border-line bg-surface p-4 shadow-card dark:border-ink-700 dark:bg-ink-900/70;
+  }
+  .stat-tile::after {
+    content: "";
+    @apply absolute inset-x-0 bottom-0 h-1;
+  }
+}
